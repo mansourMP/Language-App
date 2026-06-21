@@ -1,0 +1,30 @@
+def handle_library_text(update: Update, context: CallbackContext) -> bool:
+    text = (update.message.text or "").strip()
+    if not context.user_data.get("library_mode"):
+        return False
+
+    user = get_or_create_user(update.effective_user.id)
+    lang = user.get("language", "en")
+    plan = user.get("plan", "free")
+
+    if text == "🕑 History":
+        _send_history_text(update, plan)
+        return True
+
+    if text == "🗂 Subjects":
+        _send_subjects_text(update, plan)
+        return True
+
+    if text == "🏠 Menu":
+        context.user_data.pop("library_mode", None)
+        update.message.reply_text(
+            {
+                "en": "Back to menu.",
+                "uz": "Menyuga qaytdik.",
+                "ru": "Возврат в меню.",
+            }.get(lang, "Back to menu."),
+            reply_markup=main_menu_keyboard(lang, user["user_id"]),
+        )
+        return True
+
+    return False

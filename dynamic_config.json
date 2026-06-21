@@ -1,0 +1,20 @@
+{
+  "smart_price": 2.49,
+  "genius_price": 4.99,
+  "smart_monthly_credits": 300,
+  "genius_monthly_credits": 650,
+  "welcome_credits": 50,
+  "trial_days": 0,
+  "intro_message": "Welcome to Universal Study Engine!",
+  "model": "gpt-4o-mini",
+  "temperature": 0.2,
+  "max_tokens": 2000,
+  "smart_label": "Smart Plan",
+  "genius_label": "Genius Plan",
+  "buy_credits_label": "Buy Credits",
+  "redeem_label": "Redeem Code",
+  "prompt_study": "",
+  "prompt_lab": "",
+  "prompt_reading": "",
+  "prompt_quiz": ""
+}
